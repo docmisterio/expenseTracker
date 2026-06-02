@@ -15,7 +15,7 @@ struct SpendingByCategoryChart: View {
             } else {
                 Chart(data) { item in
                     SectorMark(
-                        angle: .value("Amount", item.total as NSDecimalNumber),
+                        angle: .value("Amount", NSDecimalNumber(decimal: item.total).doubleValue),
                         innerRadius: .ratio(0.5),
                         angularInset: 2
                     )

@@ -16,12 +16,12 @@ struct SpendingOverTimeChart: View {
                 Chart(data) { item in
                     LineMark(
                         x: .value("Date", item.date),
-                        y: .value("Amount", item.total as NSDecimalNumber)
+                        y: .value("Amount", (item.total as NSDecimalNumber).doubleValue)
                     )
                     .interpolationMethod(.catmullRom)
                     AreaMark(
                         x: .value("Date", item.date),
-                        y: .value("Amount", item.total as NSDecimalNumber)
+                        y: .value("Amount", (item.total as NSDecimalNumber).doubleValue)
                     )
                     .interpolationMethod(.catmullRom)
                     .foregroundStyle(.blue.opacity(0.15))

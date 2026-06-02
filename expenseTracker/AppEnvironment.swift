@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 
 /// Shared application-level dependencies resolved at launch.
 enum AppEnvironment {
