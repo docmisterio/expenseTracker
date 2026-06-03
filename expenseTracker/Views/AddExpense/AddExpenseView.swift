@@ -19,7 +19,7 @@ struct AddExpenseView: View {
 
     var body: some View {
         NavigationStack {
-            AddExpenseForm(viewModel: viewModel, categories: categories)
+            AddExpenseForm(viewModel: viewModel, categories: categories, showingScanner: $showingScanner)
                 .navigationTitle("Add Expense")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -34,16 +34,6 @@ struct AddExpenseView: View {
                         }
                         .disabled(!viewModel.canSave)
                         .accessibilityIdentifier("ET.AddExpense.SaveButton")
-                    }
-                }
-                .toolbar {
-                    ToolbarItem(placement: .bottomBar) {
-                        Button {
-                            showingScanner = true
-                        } label: {
-                            Label("Scan Receipt", systemImage: "camera.viewfinder")
-                        }
-                        .accessibilityIdentifier("ET.AddExpense.ScanReceiptButton")
                     }
                 }
                 .sheet(isPresented: $showingScanner) {

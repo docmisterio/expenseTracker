@@ -4,9 +4,21 @@ struct AddExpenseForm: View {
 
     @Bindable var viewModel: AddExpenseViewModel
     let categories: [Category]
+    @Binding var showingScanner: Bool
 
     var body: some View {
         Form {
+            Section {
+                Button {
+                    showingScanner = true
+                } label: {
+                    Label("Scan Receipt", systemImage: "camera.viewfinder")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("ET.AddExpense.ScanReceiptButton")
+            }
+
             Section("Details") {
                 TextField("Title", text: $viewModel.title)
                     .accessibilityIdentifier("ET.AddExpense.TitleField")

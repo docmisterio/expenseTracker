@@ -34,7 +34,7 @@ struct LogExpenseIntent: AppIntent {
         )
 
         // Re-fetch to build the entity
-        guard let expense = await context.model(for: id) as? Expense else {
+        guard let expense = context.model(for: id) as? Expense else {
             throw $title.needsValueError("Could not save the expense.")
         }
 
