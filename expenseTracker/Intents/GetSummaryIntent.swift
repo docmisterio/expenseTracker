@@ -45,7 +45,7 @@ struct GetSummaryIntent: AppIntent {
 
         let total = filtered.map(\.amount).reduce(0, +)
         let periodLabel = period.rawValue.lowercased()
-        let summary = "You spent \(total.currencyString()) \(periodLabel == "week" ? "this week" : "this \(periodLabel)")."
+        let summary = "You spent \(await total.currencyString()) \(periodLabel == "week" ? "this week" : "this \(periodLabel)")."
 
         return .result(dialog: IntentDialog(stringLiteral: summary))
     }

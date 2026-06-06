@@ -27,12 +27,12 @@ final class AddExpenseViewModel {
     init(
         store: ExpenseStore,
         ocrService: any OCRService,
-        parser: ReceiptParser = ReceiptParser(),
+        parser: ReceiptParser? = nil,
         categorizer: ExpenseCategorizer? = nil
     ) {
         self.store = store
         self.ocrService = ocrService
-        self.parser = parser
+        self.parser = parser ?? ReceiptParser()
         self.categorizer = categorizer
     }
 

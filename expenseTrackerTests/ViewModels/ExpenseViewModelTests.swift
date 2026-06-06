@@ -111,10 +111,14 @@ struct ExpenseViewModelTests {
         let container = try makeContainer()
         let store = ExpenseStore(context: container.mainContext)
 
-        let id = store.addExpense(title: "Coffee", amount: 4.50)
+        store.addExpense(title: "Coffee", amount: 4.50)
+
+        let before = try container.mainContext.fetch(FetchDescriptor<Expense>())
+        let id = try #require(before.first?.persistentModelID)
+
         store.deleteExpense(id: id)
 
-        let expense = container.mainContext.model(for: id) as? Expense
-        #expect(expense == nil)
+        let after = try container.mainContext.fetch(FetchDescriptor<Expense>())
+        #expect(after.isEmpty)
     }
 }

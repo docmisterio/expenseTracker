@@ -13,6 +13,7 @@ final class ListGroupingTests: XCTestCase {
 
     func testTodaySectionAppearsAfterAddingExpense() {
         ExpenseListScreen.addButton(in: app).tap()
+        AddExpenseScreen.titleField(in: app).tap()
         AddExpenseScreen.titleField(in: app).typeText("Today's Coffee")
         AddExpenseScreen.amountField(in: app).tap()
         AddExpenseScreen.amountField(in: app).typeText("3.00")

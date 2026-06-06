@@ -14,6 +14,7 @@ final class DeleteExpenseTests: XCTestCase {
     func testSwipeToDelete_removesExpense() {
         // Add an expense first
         ExpenseListScreen.addButton(in: app).tap()
+        AddExpenseScreen.titleField(in: app).tap()
         AddExpenseScreen.titleField(in: app).typeText("Deletable Item")
         AddExpenseScreen.amountField(in: app).tap()
         AddExpenseScreen.amountField(in: app).typeText("1.00")

@@ -37,7 +37,7 @@ struct AddExpenseView: View {
                     }
                 }
                 .sheet(isPresented: $showingScanner) {
-                    ReceiptScannerView { provider in
+                    ReceiptScannerView(mockProvider: AppEnvironment.makeImageProvider()) { provider in
                         showingScanner = false
                         Task {
                             await viewModel.processReceipt(from: provider, availableCategories: categories)

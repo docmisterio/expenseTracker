@@ -5,7 +5,7 @@ enum ExpenseListScreen {
         app.buttons["ET.ExpenseList.AddButton"]
     }
     static func expenseCell(_ title: String, in app: XCUIApplication) -> XCUIElement {
-        app.cells["ET.ExpenseList.Cell.\(title)"]
+        app.cells.containing(.staticText, identifier: "ET.ExpenseList.CellTitle.\(title)").firstMatch
     }
     static func sectionHeader(_ label: String, in app: XCUIApplication) -> XCUIElement {
         app.staticTexts["ET.ExpenseList.SectionHeader.\(label)"]

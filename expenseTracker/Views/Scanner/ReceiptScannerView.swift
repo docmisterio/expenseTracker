@@ -5,11 +5,22 @@ import PhotosUI
 struct ReceiptScannerView: View {
 
     let onImageProviderReady: @MainActor (any ImageProviding) -> Void
+    /// Non-nil only when injected via launch argument (UI tests). Automatically
+    /// loads the image and skips the camera, jumping straight to the confirm overlay.
+    let mockProvider: (any ImageProviding)?
 
     @Environment(\.dismiss) private var dismiss
     @State private var capturedImage: UIImage? = nil
     @State private var photosItem: PhotosPickerItem? = nil
     @State private var showingPhotosPicker = false
+
+    init(
+        mockProvider: (any ImageProviding)? = nil,
+        onImageProviderReady: @escaping @MainActor (any ImageProviding) -> Void
+    ) {
+        self.mockProvider = mockProvider
+        self.onImageProviderReady = onImageProviderReady
+    }
 
     var body: some View {
         NavigationStack {
@@ -46,6 +57,12 @@ struct ReceiptScannerView: View {
                     capturedImage = image
                 }
             }
+        }
+        .task {
+            // When a mock provider is injected, load it immediately and jump to
+            // the confirm overlay — the live camera path is never entered.
+            guard let provider = mockProvider, capturedImage == nil else { return }
+            capturedImage = try? await provider.provideImage()
         }
     }
 

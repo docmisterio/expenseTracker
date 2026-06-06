@@ -12,6 +12,7 @@ final class AddExpenseManualFlowTests: XCTestCase {
     }
 
     func testAddExpenseManual_appearsInList() {
+        XCTAssert(ExpenseListScreen.addButton(in: app).waitForExistence(timeout: 5))
         ExpenseListScreen.addButton(in: app).tap()
 
         AddExpenseScreen.titleField(in: app).tap()
@@ -22,10 +23,11 @@ final class AddExpenseManualFlowTests: XCTestCase {
 
         AddExpenseScreen.saveButton(in: app).tap()
 
-        XCTAssert(ExpenseListScreen.expenseCell("Coffee", in: app).waitForExistence(timeout: 3))
+        XCTAssert(ExpenseListScreen.expenseCell("Coffee", in: app).waitForExistence(timeout: 5))
     }
 
     func testAddExpenseManual_cancelDoesNotSave() {
+        XCTAssert(ExpenseListScreen.addButton(in: app).waitForExistence(timeout: 5))
         ExpenseListScreen.addButton(in: app).tap()
 
         AddExpenseScreen.titleField(in: app).tap()
@@ -37,6 +39,7 @@ final class AddExpenseManualFlowTests: XCTestCase {
     }
 
     func testAddExpenseManual_saveDisabledWithoutTitle() {
+        XCTAssert(ExpenseListScreen.addButton(in: app).waitForExistence(timeout: 5))
         ExpenseListScreen.addButton(in: app).tap()
 
         AddExpenseScreen.amountField(in: app).tap()

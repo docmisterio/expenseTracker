@@ -7,7 +7,7 @@ import UIKit
 @available(iOS 16.0, *)
 struct DataScannerRepresentable: UIViewControllerRepresentable {
 
-    let onImageCaptured: @Sendable (UIImage) -> Void
+    let onImageCaptured: (UIImage) -> Void
 
     func makeUIViewController(context: Context) -> DataScannerViewController {
         let scanner = DataScannerViewController(
@@ -30,14 +30,15 @@ struct DataScannerRepresentable: UIViewControllerRepresentable {
     }
 
     final class Coordinator: NSObject, DataScannerViewControllerDelegate, @unchecked Sendable {
-        let onImageCaptured: @Sendable (UIImage) -> Void
+        let onImageCaptured: (UIImage) -> Void
 
-        init(onImageCaptured: @Sendable @escaping (UIImage) -> Void) {
+        init(onImageCaptured: @escaping (UIImage) -> Void) {
             self.onImageCaptured = onImageCaptured
         }
 
         func dataScanner(_ dataScanner: DataScannerViewController, didTapOn item: RecognizedItem) {
             guard let image = captureSnapshot(from: dataScanner) else { return }
+            // DataScannerViewControllerDelegate is always called on the main thread
             onImageCaptured(image)
         }
 

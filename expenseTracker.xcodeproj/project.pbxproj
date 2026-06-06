@@ -24,6 +24,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		B95BCCCF2FD4D76E00109B0C /* expenseTrackerUITests.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = expenseTrackerUITests.xctestplan; sourceTree = "<group>"; };
 		B9EE73B62FCE440600B368C0 /* expenseTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = expenseTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B9EE73C52FCE440800B368C0 /* expenseTrackerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = expenseTrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B9EE73CF2FCE440800B368C0 /* expenseTrackerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = expenseTrackerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -75,6 +76,7 @@
 		B9EE73AD2FCE440600B368C0 = {
 			isa = PBXGroup;
 			children = (
+				B95BCCCF2FD4D76E00109B0C /* expenseTrackerUITests.xctestplan */,
 				B9EE73B82FCE440600B368C0 /* expenseTracker */,
 				B9EE73C82FCE440800B368C0 /* expenseTrackerTests */,
 				B9EE73D22FCE440800B368C0 /* expenseTrackerUITests */,

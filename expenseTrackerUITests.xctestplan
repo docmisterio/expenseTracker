@@ -1,0 +1,25 @@
+{
+  "configurations" : [
+    {
+      "id" : "7846037A-51EE-43F5-BA03-2856C285DD67",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "performanceAntipatternCheckerEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:expenseTracker.xcodeproj",
+        "identifier" : "B9EE73CE2FCE440800B368C0",
+        "name" : "expenseTrackerUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

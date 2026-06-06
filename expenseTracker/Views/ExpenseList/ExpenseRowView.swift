@@ -13,6 +13,7 @@ struct ExpenseRowView: View {
                 Text(expense.title)
                     .font(.body)
                     .lineLimit(1)
+                    .accessibilityIdentifier("ET.ExpenseList.CellTitle.\(expense.title)")
                 if let category = expense.category {
                     Text(category.name)
                         .font(.caption)

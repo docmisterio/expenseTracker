@@ -114,16 +114,27 @@ public struct ReceiptParser {
     // MARK: - Private helpers
 
     private func extractTotal(from lines: [String]) -> Decimal? {
-        // Look for a line containing a total keyword and extract its amount
-        for line in lines.reversed() {
+        // Primary: find a line with a total keyword and extract its amount.
+        // Vision OCR sometimes emits a label ("Total") and its value ("7.88")
+        // as separate observations when they are separated by wide whitespace,
+        // so we also check the line immediately following the keyword line.
+        for (reverseOffset, line) in lines.reversed().enumerated() {
             let lower = line.lowercased()
             guard Self.totalKeywords.contains(where: { lower.contains($0) }) else { continue }
-            if let amount = extractAmountFromLine(line) {
+            if let amount = extractAmountFromLine(line) { return amount }
+            let forwardIndex = lines.count - 1 - reverseOffset
+            if forwardIndex + 1 < lines.count,
+               let amount = extractAmountFromLine(lines[forwardIndex + 1]) {
                 return amount
             }
         }
-        // Fallback: the largest amount on the receipt is likely the total
-        return lines.compactMap { extractAmountFromLine($0) }.max()
+        // Fallback: largest value whose token contains a decimal separator.
+        // This prevents whole numbers like street addresses ("123") from winning.
+        return lines
+            .flatMap { $0.components(separatedBy: .whitespaces) }
+            .filter { $0.contains(".") || $0.contains(",") }
+            .compactMap { extractAmount(from: $0) }
+            .max()
     }
 
     private func extractAmountFromLine(_ line: String) -> Decimal? {

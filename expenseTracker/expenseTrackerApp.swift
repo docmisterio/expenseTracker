@@ -22,7 +22,7 @@ struct expenseTrackerApp: App {
             RootView()
                 .modelContainer(container)
                 .task {
-                    await seedCategoriesIfNeeded()
+                    seedCategoriesIfNeeded()
                 }
         }
     }

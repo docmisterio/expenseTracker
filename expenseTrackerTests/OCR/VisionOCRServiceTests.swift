@@ -34,7 +34,7 @@ struct VisionOCRServiceTests {
     // It will produce noTextFound on a blank image, which is the expected outcome.
     @Test("VisionOCRService throws noTextFound for blank image")
     func realServiceBlankImage() async {
-        let service = VisionOCRService()
+        let service = await VisionOCRService()
         let blankImage = UIGraphicsImageRenderer(size: CGSize(width: 10, height: 10)).image { ctx in
             UIColor.white.setFill()
             ctx.fill(CGRect(x: 0, y: 0, width: 10, height: 10))

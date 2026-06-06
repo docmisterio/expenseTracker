@@ -7,7 +7,35 @@
 		<key>expenseTracker.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
+			<integer>1</integer>
+		</dict>
+		<key>expenseTrackerTests.xcscheme_^#shared#^_</key>
+		<dict>
+			<key>orderHint</key>
 			<integer>0</integer>
+		</dict>
+		<key>expenseTrackerUITests.xcscheme_^#shared#^_</key>
+		<dict>
+			<key>orderHint</key>
+			<integer>2</integer>
+		</dict>
+	</dict>
+	<key>SuppressBuildableAutocreation</key>
+	<dict>
+		<key>B9EE73B52FCE440600B368C0</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>B9EE73C42FCE440800B368C0</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>B9EE73CE2FCE440800B368C0</key>
+		<dict>
+			<key>primary</key>
+			<true/>
 		</dict>
 	</dict>
 </dict>
