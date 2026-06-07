@@ -20,6 +20,7 @@ final class AddExpenseViewModel {
     private let ocrService: any OCRService
     private let parser: ReceiptParser
     private let categorizer: ExpenseCategorizer?
+    private let extractor: ReceiptExtractor?
 
     var amount: Decimal? { Decimal(string: amountText) }
     var canSave: Bool { !title.isEmpty && amount != nil }
@@ -28,12 +29,14 @@ final class AddExpenseViewModel {
         store: ExpenseStore,
         ocrService: any OCRService,
         parser: ReceiptParser? = nil,
-        categorizer: ExpenseCategorizer? = nil
+        categorizer: ExpenseCategorizer? = nil,
+        extractor: ReceiptExtractor? = nil
     ) {
         self.store = store
         self.ocrService = ocrService
         self.parser = parser ?? ReceiptParser()
         self.categorizer = categorizer
+        self.extractor = extractor
     }
 
     func processReceipt(from provider: any ImageProviding, availableCategories: [Category]) async {
@@ -44,7 +47,17 @@ final class AddExpenseViewModel {
 
         do {
             let rawText = try await ocrService.recognizeText(from: provider)
-            if let data = parser.parse(rawText) {
+
+            // Claude extraction is far more accurate than rule-based parsing.
+            // Fall back to ReceiptParser when the API key is absent or the call fails.
+            let data: ReceiptData?
+            if let extractor {
+                data = (try? await extractor.extract(from: rawText)) ?? parser.parse(rawText)
+            } else {
+                data = parser.parse(rawText)
+            }
+
+            if let data {
                 applyReceiptData(data)
 
                 if let categorizer {

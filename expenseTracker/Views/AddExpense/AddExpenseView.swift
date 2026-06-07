@@ -13,7 +13,8 @@ struct AddExpenseView: View {
         _viewModel = State(initialValue: AddExpenseViewModel(
             store: store,
             ocrService: VisionOCRService(),
-            categorizer: AppEnvironment.categorizer
+            categorizer: AppEnvironment.categorizer,
+            extractor: AppEnvironment.extractor
         ))
     }
 

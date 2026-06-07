@@ -11,6 +11,14 @@ enum AppEnvironment {
         return ExpenseCategorizer(apiKey: key)
     }()
 
+    /// Claude API-powered receipt data extractor.
+    /// Returns nil when ANTHROPIC_API_KEY is not set in the scheme environment.
+    static let extractor: ReceiptExtractor? = {
+        guard let key = ProcessInfo.processInfo.environment["ANTHROPIC_API_KEY"],
+              !key.isEmpty else { return nil }
+        return ReceiptExtractor(apiKey: key)
+    }()
+
     /// True when the app is launched by UI tests with a mock image provider.
     static var useMockImageProvider: Bool {
         ProcessInfo.processInfo.arguments.contains("--use-mock-image-provider")

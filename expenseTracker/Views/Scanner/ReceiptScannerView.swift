@@ -1,5 +1,5 @@
 import SwiftUI
-import VisionKit
+import AVFoundation
 import PhotosUI
 
 struct ReceiptScannerView: View {
@@ -13,6 +13,7 @@ struct ReceiptScannerView: View {
     @State private var capturedImage: UIImage? = nil
     @State private var photosItem: PhotosPickerItem? = nil
     @State private var showingPhotosPicker = false
+    @State private var shouldCapture = false
 
     init(
         mockProvider: (any ImageProviding)? = nil,
@@ -33,8 +34,8 @@ struct ReceiptScannerView: View {
                         },
                         onRetake: { capturedImage = nil }
                     )
-                } else if DataScannerViewController.isSupported {
-                    liveScanner
+                } else if Self.cameraAvailable {
+                    liveCamera
                 } else {
                     simulatorFallback
                 }
@@ -59,19 +60,39 @@ struct ReceiptScannerView: View {
             }
         }
         .task {
-            // When a mock provider is injected, load it immediately and jump to
-            // the confirm overlay — the live camera path is never entered.
             guard let provider = mockProvider, capturedImage == nil else { return }
             capturedImage = try? await provider.provideImage()
         }
     }
 
-    @available(iOS 16.0, *)
-    private var liveScanner: some View {
-        DataScannerRepresentable { image in
-            capturedImage = image
+    private var liveCamera: some View {
+        ZStack(alignment: .bottom) {
+            CameraRepresentable(shouldCapture: $shouldCapture) { image in
+                capturedImage = image
+            }
+            .ignoresSafeArea(edges: .bottom)
+
+            shutterButton
+                .padding(.bottom, 44)
         }
-        .ignoresSafeArea(edges: .bottom)
+    }
+
+    private var shutterButton: some View {
+        Button {
+            shouldCapture = true
+        } label: {
+            ZStack {
+                Circle()
+                    .strokeBorder(.white, lineWidth: 4)
+                    .frame(width: 72, height: 72)
+                Circle()
+                    .fill(.white)
+                    .frame(width: 60, height: 60)
+            }
+        }
+        .shadow(color: .black.opacity(0.4), radius: 4)
+        .accessibilityLabel("Capture receipt")
+        .accessibilityIdentifier("ET.Scanner.CaptureButton")
     }
 
     private var simulatorFallback: some View {
@@ -89,6 +110,10 @@ struct ReceiptScannerView: View {
                 .buttonStyle(.borderedProminent)
         }
         .padding()
+    }
+
+    private static var cameraAvailable: Bool {
+        AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back) != nil
     }
 }
 

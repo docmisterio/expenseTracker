@@ -4,6 +4,9 @@ enum ScannerScreen {
     static func cancelButton(in app: XCUIApplication) -> XCUIElement {
         app.buttons["ET.Scanner.CancelButton"]
     }
+    static func captureButton(in app: XCUIApplication) -> XCUIElement {
+        app.buttons["ET.Scanner.CaptureButton"]
+    }
     static func confirmButton(in app: XCUIApplication) -> XCUIElement {
         app.buttons["ET.Scanner.ConfirmButton"]
     }
