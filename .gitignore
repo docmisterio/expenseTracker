@@ -1,0 +1,16 @@
+# Xcode user-specific state — changes on every editor interaction
+*.xcuserstate
+xcuserdata/
+
+# Build products
+build/
+DerivedData/
+*.o
+*.d
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# macOS
+.DS_Store
