@@ -75,13 +75,8 @@
             ReferencedContainer = "container:expenseTracker.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
-      <EnvironmentVariables>
-         <EnvironmentVariable
-            key = "ANTHROPIC_API_KEY"
-            value = "***REMOVED***Lb09k3dsyv5e4W8p45zCNP41omnp0VVvPw-Z7qXuQAA"
-            isEnabled = "YES">
-         </EnvironmentVariable>
-      </EnvironmentVariables>
+      <!-- API key is intentionally blank here.
+           Copy Secrets.plist.template → Secrets.plist and add your key there instead. -->
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"

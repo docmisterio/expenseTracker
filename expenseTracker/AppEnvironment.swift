@@ -4,20 +4,35 @@ import UIKit
 /// Shared application-level dependencies resolved at launch.
 enum AppEnvironment {
     /// Claude API-powered expense categorizer.
-    /// Returns nil when ANTHROPIC_API_KEY is not set in the scheme environment.
     static let categorizer: ExpenseCategorizer? = {
-        guard let key = ProcessInfo.processInfo.environment["ANTHROPIC_API_KEY"],
-              !key.isEmpty else { return nil }
+        guard let key = anthropicAPIKey else { return nil }
         return ExpenseCategorizer(apiKey: key)
     }()
 
     /// Claude API-powered receipt data extractor.
-    /// Returns nil when ANTHROPIC_API_KEY is not set in the scheme environment.
     static let extractor: ReceiptExtractor? = {
-        guard let key = ProcessInfo.processInfo.environment["ANTHROPIC_API_KEY"],
-              !key.isEmpty else { return nil }
+        guard let key = anthropicAPIKey else { return nil }
         return ReceiptExtractor(apiKey: key)
     }()
+
+    /// Reads the Anthropic API key from Secrets.plist (gitignored, never committed).
+    /// Falls back to the ANTHROPIC_API_KEY scheme environment variable for CI or
+    /// contributors who prefer that approach.
+    ///
+    /// Setup: copy Secrets.plist.template → Secrets.plist, fill in your key.
+    private static var anthropicAPIKey: String? {
+        if let key = secretsPlistKey, !key.isEmpty { return key }
+        if let key = ProcessInfo.processInfo.environment["ANTHROPIC_API_KEY"],
+           !key.isEmpty { return key }
+        return nil
+    }
+
+    private static var secretsPlistKey: String? {
+        guard let url = Bundle.main.url(forResource: "Secrets", withExtension: "plist"),
+              let dict = NSDictionary(contentsOf: url),
+              let key = dict["ANTHROPIC_API_KEY"] as? String else { return nil }
+        return key
+    }
 
     /// True when the app is launched by UI tests with a mock image provider.
     static var useMockImageProvider: Bool {
