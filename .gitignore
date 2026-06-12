@@ -2,6 +2,9 @@
 *.xcuserstate
 xcuserdata/
 
+# API keys and secrets — copy Secrets.plist.template → Secrets.plist and fill in your key
+Secrets.plist
+
 # Build products
 build/
 DerivedData/
