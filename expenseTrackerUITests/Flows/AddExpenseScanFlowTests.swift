@@ -70,9 +70,15 @@ final class AddExpenseScanFlowTests: XCTestCase {
         XCTAssert(ScannerScreen.confirmButton(in: app).waitForExistence(timeout: 5))
         ScannerScreen.confirmButton(in: app).tap()
 
-        // Wait for OCR pipeline to finish — the form must be visible first
+        // Wait for the form to appear, then wait for the OCR pipeline to populate it.
+        // The field exists as soon as the sheet dismisses, but the value arrives
+        // asynchronously once Vision and the parser finish.
         let titleField = AddExpenseScreen.titleField(in: app)
         XCTAssert(titleField.waitForExistence(timeout: 8))
+
+        let titlePopulated = NSPredicate(format: "value != '' AND value != nil")
+        let titleExpectation = XCTNSPredicateExpectation(predicate: titlePopulated, object: titleField)
+        wait(for: [titleExpectation], timeout: 10)
 
         let titleValue = titleField.value as? String ?? ""
         let amountValue = AddExpenseScreen.amountField(in: app).value as? String ?? ""
