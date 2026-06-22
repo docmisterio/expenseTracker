@@ -75,8 +75,6 @@
             ReferencedContainer = "container:expenseTracker.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
-      <!-- API key is intentionally blank here.
-           Copy Secrets.plist.template → Secrets.plist and add your key there instead. -->
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"

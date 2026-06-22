@@ -25,4 +25,7 @@ enum AddExpenseScreen {
     static func notesField(in app: XCUIApplication) -> XCUIElement {
         app.textViews["ET.AddExpense.NotesField"]
     }
+    static func tipButton(in app: XCUIApplication) -> XCUIElement {
+        app.buttons["ET.AddExpense.TipButton"]
+    }
 }
